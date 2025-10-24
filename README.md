@@ -33,6 +33,7 @@ The API flow (list → apply → mark succeeded) follows Google’s guidance.
 ```
 autocost/
   go.mod
+  go.sum
   cmd/autocost/main.go
   internal/reco/reco.go
   internal/apply/compute_apply.go
