@@ -7,10 +7,10 @@
 
 The Recommender IDs you’ll use are:
 
-* `google.compute.instance.IdleResourceRecommender` (idle VM → stop VM), ([Google Cloud][1])
-* `google.compute.instance.MachineTypeRecommender` (rightsizing → change machine type). ([Google Cloud][2])
+* `google.compute.instance.IdleResourceRecommender` (idle VM → stop VM)
+* `google.compute.instance.MachineTypeRecommender` (rightsizing → change machine type)
 
-The API flow (list → apply → mark succeeded) follows Google’s guidance. ([Google Cloud][3])
+The API flow (list → apply → mark succeeded) follows Google’s guidance. 
 
 ---
 
@@ -18,14 +18,14 @@ The API flow (list → apply → mark succeeded) follows Google’s guidance. ([
 
 1. **Enable APIs** in your project:
 
-   * Recommender API, Compute Engine API. ([Google Cloud][4])
+   * Recommender API, Compute Engine API. 
 2. **Service account roles** (least-privilege; you can split across identities):
 
    * `roles/recommender.computeViewer` (list) or `roles/recommender.computeAdmin` (update states),
    * `roles/compute.instanceAdmin.v1` (stop/start/setMachineType),
    * `roles/compute.viewer` (read instance),
    * Optionally `roles/logging.logWriter` if you add logging.
-     (Rightsizing/idle-VM docs show the needed permissions for apply steps.) ([Google Cloud][2])
+     (Rightsizing/idle-VM docs show the needed permissions for apply steps.)
 3. **Auth**: Use Application Default Credentials (ADC), e.g. on a CI runner with `GOOGLE_APPLICATION_CREDENTIALS` set.
 
 # Run it
@@ -46,3 +46,4 @@ go run ./cmd/autocost \
   -location=us-central1-c \
   -dry-run=false
 ```
+Disclaimer: AI generated code; fixed bugs, added instance flag for single VM targetting. 
