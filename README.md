@@ -28,6 +28,15 @@ The API flow (list → apply → mark succeeded) follows Google’s guidance.
      (Rightsizing/idle-VM docs show the needed permissions for apply steps.)
 3. **Auth**: Use Application Default Credentials (ADC), e.g. on a CI runner with `GOOGLE_APPLICATION_CREDENTIALS` set.
 
+# Project layout
+
+```
+autocost/
+  go.mod
+  cmd/autocost/main.go
+  internal/reco/reco.go
+  internal/apply/compute_apply.go
+```
 # Run it
 
 ```bash
